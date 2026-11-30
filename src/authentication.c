@@ -2,7 +2,7 @@
 #include <string.h>
 #include "authentication.h"
 
-// coad the keystroke data from a user's text file
+// load the keystroke data from a user's text file
 int loadUserData(const char *filename, Sample data[TOTAL_SAMPLES]) {
 
     FILE *file = fopen(filename, "r"); // open file in read mode
@@ -15,7 +15,7 @@ int loadUserData(const char *filename, Sample data[TOTAL_SAMPLES]) {
 
     char line[512];
 
-    // read the first row (using fgets) = aka header row and do nothing with it (skip it)
+    // using fgets, read the first row aka header row -> do nothing with it (skip it)
     if (fgets(line, sizeof(line), file) == NULL) { // if the first line is null, then file is empty -> quit
         printf("Error: File %s is empty.\n", filename);
         fclose(file);
