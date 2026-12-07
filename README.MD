@@ -1,7 +1,30 @@
 
 # 2.1
 
-# 2.2
+# 2.2 Algorithm
+
+This program is the Algorithm part of the authentication module. It splits each user's 3,000 samples into an enrollment set and 5 verification sets, calculates a deviation score between them using the formula from the lab, and finds the FAR, FRR, and EER across all 5 users.
+
+### Compile and Run
+
+```bash
+gcc algorithm.c authentication.c -o algorithm
+./algorithm user1.txt user2.txt user3.txt user4.txt user5.txt
+```
+
+Pass in all 5 users' files in order. It prints the FAR/FRR at each threshold from 0-100, then asks you to type in a threshold to test manually.
+
+### Example Output
+
+```text
+thr%    FAR     FRR
+70      0.550   0.480
+
+closest to EER at threshold = 70% -> FAR = 0.550, FRR = 0.480
+
+enter a threshold to test (%): 70
+at threshold 70.0% -> FAR = 0.550, FRR = 0.480
+```
 
 # 3.1 Access Control Lists Authorization Program
 This program is the ACL part of the authorization module. It stores the access control matrix from the lab and checks whether a user has a given access (read, write, or execute) to a file. It can also edit the matrix.
