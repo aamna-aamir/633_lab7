@@ -4,7 +4,22 @@
 # 2.2
 
 # 3.1 Access Control Lists Authorization Program
+This program is the ACL part of the authorization module. It stores the access control matrix from the lab and checks whether a user has a given access (read, write, or execute) to a file. It can also edit the matrix.
 
+### Features
+- Stores the access control matrix from the lab (5 users, 6 files).
+- Given a user, file, and access right, checks the matrix and returns whether it's granted or denied.
+- A user not listed for a file gets the default public access `x` (execute).
+- The matrix can be edited while the program runs.
+
+### Compile and Run
+
+```bash
+gcc acl.c -o acl
+./acl
+```
+
+It prints the ACL for every file, then shows a menu (1=check, 2=edit, 3=quit). To check, enter the user, file, and access right. To edit, enter the user, file, and new rights.
 # 3.2 RBAC Authorization Program
 
 ## How to Compile and Run
