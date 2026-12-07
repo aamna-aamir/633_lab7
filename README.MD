@@ -1,5 +1,25 @@
 
-# 2.1
+# 2.1 Available Input Parameters
+
+## Description
+This module loads and validates keystroke data from individual users' text files.
+
+## Files
+- `authentication.c`: Contains the `loadUserData()` function, which reads and validates the user's data file.
+- `authentication.h`: Defines the `Sample` structure, constants, and function declaration.
+
+## Requirements
+- C compiler (e.g., GCC)
+- User data files containing exactly 3000 samples each.
+
+## Compile
+
+```bash
+gcc -Wall -Wextra -std=c11 src/main.c src/authentication.c -o lab7
+./lab7 data/user1.txt data/user2.txt data/user3.txt data/user4.txt data/user5.txt
+
+
+```
 
 # 2.2 Algorithm
 
