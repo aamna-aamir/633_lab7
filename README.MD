@@ -3,7 +3,15 @@
 
 # 2.2 Algorithm
 
-This program is the Algorithm part of the authentication module. It splits each user's 3,000 samples into an enrollment set and 5 verification sets, calculates a deviation score between them using the formula from the lab, and finds the FAR, FRR, and EER across all 5 users.
+This program is the Algorithm part of the authentication module. It takes each user's 3,000 keystroke samples, splits them into an enrollment set and 5 verification sets, and calculates a deviation score between them using the formula from the lab. It then finds the FAR, FRR, and EER across all 5 users.
+
+### Features
+
+- Splits each user's 3,000 samples into 6 sets of 500 (1 enrollment set, 5 verification sets).
+- Calculates the deviation `D` between a reference set and a monitored set using the digraph (fly time) and monograph (dwell time) differences from the lab's formula.
+- Guards against dividing by 0 when a sample's fly time or dwell time is 0.
+- Sweeps a range of thresholds and reports the FAR and FRR at each one, along with the threshold closest to the EER.
+- Also lets you type in your own threshold to test manually.
 
 ### Compile and Run
 
@@ -12,13 +20,18 @@ gcc algorithm.c authentication.c -o algorithm
 ./algorithm user1.txt user2.txt user3.txt user4.txt user5.txt
 ```
 
-Pass in all 5 users' files in order. It prints the FAR/FRR at each threshold from 0-100, then asks you to type in a threshold to test manually.
+Pass in all 5 users' data files as arguments, in order. The program loads and splits all 5 users, prints the FAR/FRR sweep table, then prompts you for a threshold to test manually.
 
 ### Example Output
 
 ```text
+all 5 users loaded and split into 6 sets of 500 samples each.
+
 thr%    FAR     FRR
+0       0.000   1.000
+...
 70      0.550   0.480
+...
 
 closest to EER at threshold = 70% -> FAR = 0.550, FRR = 0.480
 
