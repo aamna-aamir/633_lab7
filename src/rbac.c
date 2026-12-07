@@ -13,7 +13,6 @@
 #define MANAGER 2
 
 // RBAC matrix: rows = roles, columns = files
-// Replace Sales and Technical permissions with your intended role permissions.
 char rbac[3][6][4] = {
     {"rw", "", "rw", "rw", "", ""},   // Sales
     {"rx", "", "", "r", "r", ""},     // Technical Staff
